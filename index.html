@@ -3,229 +3,421 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Subha — SEO Specialist, E-commerce Expert and Web Developer. Portfolio showcasing SEO, Shopify, web development and digital growth projects.">
-  <meta name="theme-color" content="#07070b">
-  <title>Subha | SEO Specialist • E-commerce Expert • Web Developer</title>
+  <title>Subha Barik | SEO &amp; AI Search Growth Specialist</title>
+  <meta name="description" content="Subha Barik is an SEO & AI Search Growth Specialist. SEO, AEO and GEO for Shopify, e-commerce and B2B brands, with technical SEO and Shopify/WordPress implementation.">
+  <meta name="theme-color" content="#08060f">
+  <link rel="canonical" href="https://subhabarik.github.io/Portfolio/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Subha Barik | SEO & AI Search Growth Specialist">
+  <meta property="og:description" content="Get found on Google and in AI search. SEO, AEO, GEO, technical SEO and Shopify development.">
+  <meta property="og:url" content="https://subhabarik.github.io/Portfolio/">
+
+  <!-- Person schema for search engines and AI answers -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Subha Barik",
+    "jobTitle": "SEO & AI Search Growth Specialist",
+    "url": "https://subhabarik.github.io/Portfolio/",
+    "sameAs": ["https://www.linkedin.com/in/subha-barik-98ab2a246/"],
+    "address": {"@type": "PostalAddress", "addressLocality": "Kolkata", "addressCountry": "IN"},
+    "knowsAbout": ["Search Engine Optimization", "Technical SEO", "Answer Engine Optimization", "Generative Engine Optimization", "Shopify SEO", "E-commerce SEO", "Shopify Development", "WordPress"]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+
+  <!-- Hide animated elements only while the intro is about to play; always released after 2.5s -->
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('anim');
+      setTimeout(function () { document.documentElement.classList.add('anim-ready'); }, 2500);
+    }
+  </script>
 </head>
 <body>
-  <div class="cursor-glow" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
 
-  <header class="site-header" id="top">
+  <header class="site-header">
     <div class="container nav-wrap">
-      <a class="brand" href="#home" aria-label="Subha home"><span>S</span>ubha.</a>
-      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="nav" aria-label="Primary navigation">
-        <a class="active" href="#home">Home</a>
-        <a href="#about">About</a>
+      <a class="brand" href="#home" aria-label="Subha Barik, back to top">
+        <span class="brand-mark">S</span>
+        <span class="brand-name">Subha Barik</span>
+      </a>
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#results">Results</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+        <a href="#process">Process</a>
+        <a class="nav-cta-mobile" href="#contact">Send your URL</a>
       </nav>
-      <a class="nav-cta" href="#contact">Let's Talk <span>↗</span></a>
+      <a class="btn btn-small btn-gradient nav-cta magnetic" href="#contact">Send your URL</a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span>
+      </button>
     </div>
   </header>
 
-  <main>
-    <section class="hero section" id="home">
-      <div class="hero-grid-bg" aria-hidden="true"></div>
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="aurora" aria-hidden="true">
+        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
+      </div>
+      <div class="grain" aria-hidden="true"></div>
+
       <div class="container hero-layout">
-        <div class="hero-copy reveal">
-          <p class="eyebrow"><span></span> SEO SPECIALIST • E-COMMERCE • WEB DEVELOPMENT</p>
-          <h1>I Build, <em>Optimize</em> &amp; Grow Digital Experiences.</h1>
-          <p class="hero-text">I combine SEO strategy, e-commerce thinking and web development to build websites that look good, work well and get found.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects">View My Work <span>↗</span></a>
-            <a class="btn btn-ghost" href="#contact">Let's Connect <span>→</span></a>
+        <div class="hero-copy">
+          <p class="status-pill hero-anim"><span class="pulse"></span>Open to freelance and agency projects</p>
+          <h1 class="hero-title">
+            <span class="line"><span class="word">Get</span> <span class="word">found</span> <span class="word">on</span> <span class="word">Google</span></span>
+            <span class="line"><span class="word">and</span> <span class="word">in</span> <span class="word gradient-text">AI search.</span></span>
+          </h1>
+          <p class="hero-text hero-anim">I'm Subha, an SEO &amp; AI Search Growth Specialist. I combine search strategy, technical SEO and hands-on Shopify and WordPress work, so the fixes don't stay stuck in a report.</p>
+          <div class="hero-actions hero-anim">
+            <a class="btn btn-gradient magnetic" href="#contact">Send your website URL</a>
+            <a class="btn btn-ghost magnetic" href="#results">See the results</a>
           </div>
-          <div class="hero-stats">
-            <div><strong>1+</strong><span>Year Professional<br>SEO Experience</span></div>
-            <div><strong>3+</strong><span>Career<br>Roles</span></div>
-            <div><strong>3</strong><span>Core Areas<br>SEO • E-commerce • Web</span></div>
-          </div>
+          <ul class="hero-tags hero-anim" aria-label="Core skills">
+            <li>SEO</li><li>AEO</li><li>GEO</li><li>Technical SEO</li><li>Shopify</li>
+          </ul>
         </div>
 
-        <div class="hero-visual reveal delay-1">
-          <div class="orb orb-one"></div>
-          <div class="orb orb-two"></div>
-          <div class="code-card">
-            <div class="code-top"><span></span><span></span><span></span><small>portfolio.js</small></div>
-            <pre><code><span class="purple">const</span> <span class="blue">subha</span> = {
-  <span class="key">focus</span>: [
-    <span class="string">"SEO"</span>,
-    <span class="string">"E-commerce"</span>,
-    <span class="string">"Web Development"</span>
-  ],
-  <span class="key">approach</span>: <span class="string">"Build → Optimize → Grow"</span>,
-  <span class="key">stack</span>: <span class="string">"HTML + CSS + JS + Shopify"</span>
-};</code></pre>
-          </div>
-          <div class="floating-chip chip-seo">↗ SEO</div>
-          <div class="floating-chip chip-shopify">◈ Shopify</div>
-          <div class="floating-chip chip-web">&lt;/&gt; Web</div>
-        </div>
-      </div>
-      <a class="scroll-indicator" href="#about"><span></span> Scroll to explore</a>
-    </section>
+        <!-- Decorative search demo -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="search-card tilt">
+            <div class="search-bar">
+              <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span class="typed" data-text="best shopify store for led lights in india"></span><span class="caret"></span>
+            </div>
 
-    <section class="section about" id="about">
-      <div class="container">
-        <div class="section-heading reveal">
-          <p class="eyebrow">01 — ABOUT ME</p>
-          <h2>From Building Websites<br><span>to Growing Them.</span></h2>
-        </div>
-        <div class="about-grid">
-          <div class="about-copy reveal">
-            <p class="lead">My journey started with web development, but I quickly discovered that building a website is only half the job.</p>
-            <p>I started as a Website Developer Intern at Yellow Growth, moved into SEO at Glowing Digital, and now work as an SEO &amp; E-commerce Expert at Diamond Electrical Industries.</p>
-            <p>That combination lets me look at a website from both sides — how it is built and how people actually discover, use and convert on it.</p>
-            <div class="principle"><span>Build</span><b>→</b><span>Optimize</span><b>→</b><span>Measure</span><b>→</b><span>Improve</span></div>
-          </div>
-          <div class="about-card reveal delay-1">
-            <div class="about-card-icon">✦</div>
-            <p>My approach</p>
-            <h3>SEO Is More Than Rankings.</h3>
-            <p class="muted">I don't just optimize websites. I understand how they're built — and that helps me connect technical structure, search visibility, user experience and business goals.</p>
-            <div class="mini-line"></div>
-            <span class="tag">SEO × E-COMMERCE × WEB</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section services">
-      <div class="container">
-        <div class="section-heading split reveal">
-          <div><p class="eyebrow">02 — WHAT I DO</p><h2>Three skills.<br><span>One digital mindset.</span></h2></div>
-          <p class="heading-note">I work across the full website journey — from structure and content to search visibility and e-commerce experience.</p>
-        </div>
-        <div class="service-grid">
-          <article class="service-card reveal"><span class="card-number">01</span><div class="service-icon">⌁</div><h3>SEO</h3><p>Search-focused strategy built around visibility, relevance and sustainable growth.</p><ul><li>Keyword Research &amp; Mapping</li><li>On-page &amp; Technical SEO</li><li>Local &amp; E-commerce SEO</li><li>Content &amp; Internal Linking</li></ul></article>
-          <article class="service-card featured reveal delay-1"><span class="card-number">02</span><div class="service-icon">◈</div><h3>E-commerce</h3><p>Product and collection experiences designed to make discovery and buying easier.</p><ul><li>Shopify Store Management</li><li>Product &amp; Collection Architecture</li><li>Product Optimization</li><li>E-commerce UX</li></ul></article>
-          <article class="service-card reveal delay-2"><span class="card-number">03</span><div class="service-icon">&lt;/&gt;</div><h3>Web Development</h3><p>Clean, responsive front-end foundations with an understanding of SEO requirements.</p><ul><li>HTML5 &amp; CSS3</li><li>JavaScript</li><li>PHP &amp; MySQL</li><li>Responsive Design</li></ul></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section experience" id="experience">
-      <div class="container">
-        <div class="section-heading reveal"><p class="eyebrow">03 — EXPERIENCE</p><h2>Where I've <span>worked.</span></h2></div>
-        <div class="timeline">
-          <article class="timeline-item reveal"><div class="timeline-dot"></div><div class="timeline-meta"><span>JUNE 2025 — AUGUST 2025</span><b>01</b></div><div class="timeline-content"><h3>Website Developer Intern</h3><h4>Yellow Growth</h4><p>Started my professional journey working on website development and front-end implementation.</p><div class="pill-row"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive Design</span><span>Website Structure</span></div></div></article>
-          <article class="timeline-item reveal"><div class="timeline-dot"></div><div class="timeline-meta"><span>AUGUST 2025 — SEPTEMBER 2026</span><b>02</b></div><div class="timeline-content"><h3>SEO Intern → SEO Executive</h3><h4>Glowing Digital</h4><p>Moved into SEO and worked across keyword research, on-page optimization, technical SEO, local SEO, content and performance tracking.</p><div class="pill-row"><span>Keyword Research</span><span>On-page SEO</span><span>Technical SEO</span><span>Local SEO</span><span>GSC</span><span>GA4</span></div></div></article>
-          <article class="timeline-item current reveal"><div class="timeline-dot"></div><div class="timeline-meta"><span>SEPTEMBER 2026 — PRESENT</span><b>03</b></div><div class="timeline-content"><span class="current-label">CURRENT ROLE</span><h3>SEO &amp; E-commerce Expert</h3><h4>Diamond Electrical Industries</h4><p>Working across the Shopify website, SEO strategy, product and category optimization, analytics, local search and e-commerce experience.</p><div class="pill-row"><span>Shopify</span><span>SEO</span><span>E-commerce</span><span>GSC</span><span>GA4</span><span>GTM</span><span>UX/UI</span></div></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section flagship" id="projects">
-      <div class="container">
-        <div class="section-heading reveal"><p class="eyebrow">04 — FEATURED PROJECT</p><h2>Diamond Electrical<br><span>Industries.</span></h2></div>
-        <div class="project-feature">
-          <div class="project-visual reveal">
-            <div class="browser">
-              <div class="browser-top"><span></span><span></span><span></span><div>dewdiamond.com</div></div>
-              <div class="browser-body">
-                <div class="mock-nav"><b>DIAMOND</b><span>Shop</span><span>Categories</span><span>Guides</span><i>⌕</i></div>
-                <div class="mock-hero"><small>LIGHTING SINCE 1958</small><strong>Light it<br><em>right.</em></strong><div class="mock-button">Explore Lighting →</div></div>
-                <div class="mock-products"><i></i><i></i><i></i></div>
+            <div class="ai-answer">
+              <div class="ai-head"><span class="spark"></span>AI Overview</div>
+              <p class="ai-line l1"></p>
+              <p class="ai-line l2"></p>
+              <p class="ai-line l3 short"></p>
+              <div class="ai-sources">
+                <span class="source cited"><i></i>your-store.com</span>
+                <span class="source"><i></i>competitor.in</span>
+                <span class="source"><i></i>marketplace.com</span>
               </div>
             </div>
-            <div class="visual-label">SEO • E-COMMERCE • SHOPIFY • WEB</div>
-          </div>
-          <div class="project-copy reveal delay-1">
-            <p class="project-kicker">SEO • E-COMMERCE • SHOPIFY • WEB DEVELOPMENT</p>
-            <h3>Building an e-commerce website with SEO at the core.</h3>
-            <p>For Diamond Electrical Industries, I worked on building and optimizing a Shopify-based lighting website with a strong focus on search visibility, product discovery and business goals.</p>
-            <div class="work-list">
-              <div><span>01</span><p><b>Website Structure</b><small>Navigation, collections, product architecture and content hierarchy.</small></p></div>
-              <div><span>02</span><p><b>SEO Foundation</b><small>Keyword mapping, metadata, on-page content, internal linking and technical SEO.</small></p></div>
-              <div><span>03</span><p><b>Measurement</b><small>Google Search Console, GA4 and Google Tag Manager implementation.</small></p></div>
-              <div><span>04</span><p><b>Local &amp; E-commerce</b><small>Kolkata-focused search strategy, showroom visibility and project enquiries.</small></p></div>
+
+            <div class="result">
+              <span class="result-url">your-store.com › collections › led-lights</span>
+              <span class="result-title">LED Lights for Home &amp; Projects | Shop Online</span>
+              <span class="result-desc"></span>
+              <span class="rank-badge">#1</span>
             </div>
-            <a class="text-link" href="https://www.dewdiamond.com/" target="_blank" rel="noopener">Visit Live Website <span>↗</span></a>
           </div>
+
+          <div class="float-card fc-1"><b>+209%</b><span>clicks in 28 days</span></div>
+          <div class="float-card fc-2"><span class="dot-green"></span>Cited in AI answer</div>
+          <div class="float-card fc-3"><span class="mini-code">&lt;FAQPage /&gt;</span>schema added</div>
         </div>
       </div>
+
+      <a class="scroll-hint" href="#services" aria-label="Scroll to services"><span></span></a>
     </section>
 
-    <section class="section case-study">
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>SEO</span><i></i><span>AEO</span><i></i><span>GEO</span><i></i><span>AI Search</span><i></i><span>Technical SEO</span><i></i><span>Shopify Development</span><i></i><span>E-commerce SEO</span><i></i><span>Schema Markup</span><i></i>
+        <span>SEO</span><i></i><span>AEO</span><i></i><span>GEO</span><i></i><span>AI Search</span><i></i><span>Technical SEO</span><i></i><span>Shopify Development</span><i></i><span>E-commerce SEO</span><i></i><span>Schema Markup</span><i></i>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section class="section services" id="services">
       <div class="container">
-        <div class="case-card reveal">
-          <div class="case-top"><span>CASE STUDY</span><span>DIAMOND ELECTRICAL INDUSTRIES</span></div>
-          <div class="case-grid">
-            <div><h3>Building an E-commerce Website With SEO at the Core.</h3><p>Instead of treating SEO as something added after development, the project connects website structure, search intent, content, product discovery and measurement from the beginning.</p></div>
-            <div class="case-points">
-              <div><b>Challenge</b><p>Create a stronger online presence for a lighting manufacturer, supplier, store and showroom.</p></div>
-              <div><b>Approach</b><p>Combine keyword research, Shopify structure, optimized content, technical setup and UX improvements.</p></div>
-              <div><b>Outcome</b><p>A more structured website designed to support organic discovery, product browsing and project enquiries.</p></div>
+        <div class="section-head">
+          <h2 class="split-heading">SEO is the core. AI search is the edge. Implementation is how it ships.</h2>
+          <p class="section-note">Most websites don't have a traffic problem. They have a findability problem. I work on all three layers, so nothing gets lost between the audit and the live site.</p>
+        </div>
+
+        <div class="pillar-grid">
+          <article class="pillar tilt" style="--c1:#8b5cf6;--c2:#3b82f6">
+            <div class="pillar-inner">
+              <span class="pillar-role">The core</span>
+              <h3>Search growth</h3>
+              <p>Rankings built on what your buyers actually search, not guesswork.</p>
+              <ul>
+                <li>SEO audits and keyword research</li>
+                <li>Technical SEO: crawling, indexing, site structure</li>
+                <li>On-page, off-page and local SEO</li>
+                <li>E-commerce and Shopify SEO</li>
+              </ul>
             </div>
+          </article>
+
+          <article class="pillar pillar-hero tilt" style="--c1:#d946ef;--c2:#8b5cf6">
+            <div class="pillar-inner">
+              <span class="pillar-role">The edge</span>
+              <h3>AI search visibility</h3>
+              <p>Make your brand easy for ChatGPT, Gemini, Perplexity and Google AI Overviews to understand and cite.</p>
+              <ul>
+                <li>AEO: answer-first content and FAQs</li>
+                <li>GEO: entity and brand signals</li>
+                <li>FAQ, product and organization schema</li>
+                <li>Content structured for machines and people</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="pillar tilt" style="--c1:#06b6d4;--c2:#8b5cf6">
+            <div class="pillar-inner">
+              <span class="pillar-role">The execution</span>
+              <h3>Shopify &amp; web development</h3>
+              <p>I go into the store or site and ship the fixes myself.</p>
+              <ul>
+                <li>Shopify themes, sections and store setup</li>
+                <li>Product and collection page structure</li>
+                <li>WordPress, HTML and CSS</li>
+                <li>Speed, UX and conversion fixes</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS / CASE STUDY -->
+    <section class="section results" id="results">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="split-heading">Case study: a Shopify lighting brand</h2>
+          <p class="section-note">Diamond Electrical Industries, a Kolkata lighting brand selling through dewdiamond.com and its Esplanade showroom. I led SEO and e-commerce from Sep to Dec 2026.</p>
+        </div>
+
+        <div class="case-layout">
+          <div class="gsc-panel">
+            <div class="gsc-top">
+              <span>Google Search Console</span>
+              <span class="gsc-range">28 days vs previous 28 days</span>
+            </div>
+            <div class="metric-grid">
+              <div class="metric m-clicks">
+                <span class="metric-label">Total clicks</span>
+                <span class="metric-value"><span class="count" data-to="628">628</span></span>
+                <span class="metric-from">from 203</span>
+                <div class="bars"><span class="bar prev" style="--h:32%"></span><span class="bar now" style="--h:100%"></span></div>
+              </div>
+              <div class="metric m-impr">
+                <span class="metric-label">Total impressions</span>
+                <span class="metric-value"><span class="count" data-to="53.2" data-decimals="1">53.2</span>K</span>
+                <span class="metric-from">from 7.39K</span>
+                <div class="bars"><span class="bar prev" style="--h:14%"></span><span class="bar now" style="--h:100%"></span></div>
+              </div>
+              <div class="metric m-pos">
+                <span class="metric-label">Average position</span>
+                <span class="metric-value"><span class="count" data-to="7.9" data-decimals="1" data-from="10.2">7.9</span></span>
+                <span class="metric-from">from 10.2 (lower is better)</span>
+                <div class="pos-track"><span class="pos-seg"></span><span class="pos-dot prev"></span><span class="pos-dot now"></span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="case-copy">
+            <h3>What I changed</h3>
+            <ol class="change-list">
+              <li><b>Buyer-intent metadata</b><span>Rewrote meta titles, descriptions and H1s for product, collection and home pages, one primary keyword per page.</span></li>
+              <li><b>Answer-first content and schema</b><span>FAQ schema, answer-first FAQs and Organization schema to support snippets and AI answers.</span></li>
+              <li><b>Shopify fixes, shipped</b><span>Product page redesign, shoppable blog pages and catalogue clean-up with keyword-led alt text.</span></li>
+              <li><b>Measurement</b><span>Search Console and GA4 tracking, reported against monthly targets.</span></li>
+            </ol>
+            <a class="text-link" href="https://www.dewdiamond.com/" target="_blank" rel="noopener">Visit dewdiamond.com</a>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- EXPERIENCE -->
+    <section class="section experience" id="experience">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="split-heading">From building websites to growing them</h2>
+          <p class="section-note">I started in web development, which is why I can implement SEO instead of only recommending it.</p>
+        </div>
+
+        <ol class="timeline">
+          <span class="timeline-line" aria-hidden="true"><span class="timeline-fill"></span></span>
+          <li class="t-item is-current">
+            <span class="t-dot" aria-hidden="true"></span>
+            <span class="t-date">Nov 2026 – Present</span>
+            <h3>Freelance SEO &amp; AI Search Consultant</h3>
+            <p class="t-org">Self-employed · Remote</p>
+            <p>SEO audits, Shopify SEO, AEO/GEO and implementation for e-commerce brands, B2B companies and agencies.</p>
+          </li>
+          <li class="t-item">
+            <span class="t-dot" aria-hidden="true"></span>
+            <span class="t-date">Sep 2026 – Dec 2026</span>
+            <h3>SEO &amp; E-commerce Expert</h3>
+            <p class="t-org">Diamond Electrical Industries · Kolkata</p>
+            <p>Led SEO and e-commerce for dewdiamond.com: metadata, schema, blogs, Shopify catalogue and storefront improvements, and reporting.</p>
+          </li>
+          <li class="t-item">
+            <span class="t-dot" aria-hidden="true"></span>
+            <span class="t-date">Aug 2025 – Sep 2026</span>
+            <h3>SEO Intern → SEO Executive</h3>
+            <p class="t-org">Glowing Digital · Kolkata</p>
+            <p>Client SEO across technical audits, keyword research and topical maps, on-page, local SEO, backlink analysis and reporting.</p>
+          </li>
+          <li class="t-item">
+            <span class="t-dot" aria-hidden="true"></span>
+            <span class="t-date">Jun 2025 – Aug 2025</span>
+            <h3>Website Developer Intern</h3>
+            <p class="t-org">Yellow Growth · Kolkata</p>
+            <p>Built and customised Shopify stores and theme sections, and set up products, collections and navigation.</p>
+          </li>
+        </ol>
+        <p class="edu-note">Education: Diploma in Computer Application &amp; Office Management, GTTI Bagnan</p>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
     <section class="section skills" id="skills">
       <div class="container">
-        <div class="section-heading split reveal"><div><p class="eyebrow">05 — SKILLS</p><h2>Tools I use to<br><span>do the work.</span></h2></div><p class="heading-note">A hybrid skill set built from both development and digital marketing experience.</p></div>
-        <div class="skill-layout">
-          <div class="skill-block reveal"><div class="skill-title"><span>01</span><h3>Web Development</h3></div><div class="skill-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>PHP</span><span>MySQL</span><span>Responsive Design</span></div></div>
-          <div class="skill-block reveal delay-1"><div class="skill-title"><span>02</span><h3>SEO</h3></div><div class="skill-tags"><span>Keyword Research</span><span>Keyword Mapping</span><span>On-page SEO</span><span>Technical SEO</span><span>Local SEO</span><span>E-commerce SEO</span><span>Content SEO</span><span>Internal Linking</span></div></div>
-          <div class="skill-block reveal delay-2"><div class="skill-title"><span>03</span><h3>E-commerce</h3></div><div class="skill-tags"><span>Shopify</span><span>Product Management</span><span>Collection Architecture</span><span>E-commerce UX</span><span>Product Optimization</span></div></div>
-          <div class="skill-block reveal"><div class="skill-title"><span>04</span><h3>Analytics &amp; Tools</h3></div><div class="skill-tags"><span>Google Search Console</span><span>GA4</span><span>Google Tag Manager</span><span>Google Business Profile</span></div></div>
+        <div class="section-head">
+          <h2 class="split-heading">Tools and skills I use every day</h2>
+        </div>
+        <div class="skill-groups">
+          <div class="skill-group" style="--accent:#8b5cf6">
+            <h3>SEO</h3>
+            <ul class="chips"><li>Keyword research</li><li>SEO audits</li><li>Technical SEO</li><li>On-page SEO</li><li>Off-page SEO</li><li>Local SEO</li><li>Internal linking</li><li>Competitor analysis</li></ul>
+          </div>
+          <div class="skill-group" style="--accent:#d946ef">
+            <h3>AI search</h3>
+            <ul class="chips"><li>AEO</li><li>GEO</li><li>Entity SEO</li><li>Topical authority</li><li>Schema markup</li><li>Answer-first content</li></ul>
+          </div>
+          <div class="skill-group" style="--accent:#22d3ee">
+            <h3>E-commerce</h3>
+            <ul class="chips"><li>Shopify</li><li>Shopify Liquid</li><li>Product &amp; collection SEO</li><li>Store structure</li><li>Conversion fixes</li></ul>
+          </div>
+          <div class="skill-group" style="--accent:#3b82f6">
+            <h3>Web development</h3>
+            <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>WordPress</li><li>Responsive design</li><li>PHP &amp; MySQL basics</li></ul>
+          </div>
+          <div class="skill-group" style="--accent:#34d399">
+            <h3>Analytics &amp; tools</h3>
+            <ul class="chips"><li>Google Search Console</li><li>GA4</li><li>Google Tag Manager</li><li>Semrush</li><li>Screaming Frog</li><li>Microsoft Clarity</li><li>Google Business Profile</li></ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section process">
+    <!-- PROCESS -->
+    <section class="section process" id="process">
       <div class="container">
-        <div class="section-heading reveal"><p class="eyebrow">06 — MY PROCESS</p><h2>How I <span>work.</span></h2></div>
-        <div class="process-grid">
-          <div class="process-step reveal"><span>01</span><i>⌕</i><h3>Research</h3><p>Understand the audience, search intent, business and competition.</p></div>
-          <div class="process-step reveal delay-1"><span>02</span><i>◫</i><h3>Plan</h3><p>Turn research into structure, content priorities and a practical roadmap.</p></div>
-          <div class="process-step reveal delay-2"><span>03</span><i>✦</i><h3>Build</h3><p>Create or improve the website experience with clean structure.</p></div>
-          <div class="process-step reveal"><span>04</span><i>↗</i><h3>Optimize</h3><p>Improve technical SEO, content, products, collections and UX.</p></div>
-          <div class="process-step reveal delay-1"><span>05</span><i>◌</i><h3>Measure</h3><p>Use search and analytics data to understand what is happening.</p></div>
-          <div class="process-step reveal delay-2"><span>06</span><i>∞</i><h3>Improve</h3><p>Keep testing, refining and growing what works.</p></div>
+        <div class="section-head">
+          <h2 class="split-heading">How a project runs</h2>
+          <p class="section-note">Every recommendation is tied to qualified traffic, leads or revenue, and tracked in Search Console and GA4.</p>
+        </div>
+        <ol class="steps">
+          <li class="step"><span class="step-num">1</span><h3>Audit</h3><p>Find what's blocking growth on Google and in AI answers.</p></li>
+          <li class="step"><span class="step-num">2</span><h3>Prioritise</h3><p>Rank fixes by impact on traffic, leads and sales.</p></li>
+          <li class="step"><span class="step-num">3</span><h3>Implement</h3><p>Ship the fixes in Shopify or WordPress myself.</p></li>
+          <li class="step"><span class="step-num">4</span><h3>Measure</h3><p>Track results and build content around what works.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CLIENTS -->
+    <section class="section clients">
+      <div class="container clients-layout">
+        <div>
+          <h2 class="split-heading">Who I work with</h2>
+          <p class="section-note">Remote, with clear written updates and calls scheduled around your time zone.</p>
+        </div>
+        <div>
+          <ul class="client-list">
+            <li>Shopify and D2C brands</li>
+            <li>E-commerce stores</li>
+            <li>B2B, SaaS and manufacturing companies</li>
+            <li>Lighting and electrical brands</li>
+            <li>Healthcare and local service businesses</li>
+            <li>Agencies that need a white-label SEO partner</li>
+          </ul>
+          <ul class="markets" aria-label="Markets">
+            <li>India</li><li>USA</li><li>UK</li><li>Canada</li><li>Australia</li><li>UAE</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="section education">
-      <div class="container education-card reveal">
-        <div><p class="eyebrow">07 — EDUCATION</p><h2>Diploma in Computer Application<br><span>&amp; Office Management</span></h2></div>
-        <div><strong>GTTI Bagnan</strong><p>Foundation in programming, databases, office applications and web development.</p></div>
-      </div>
-    </section>
-
+    <!-- CONTACT -->
     <section class="section contact" id="contact">
-      <div class="container contact-card reveal">
-        <div class="contact-copy"><p class="eyebrow">08 — CONTACT</p><h2>Have a project<br>in mind? <span>Let's talk.</span></h2><p>Whether it's an SEO project, Shopify store, website or digital growth idea — let's build something useful.</p><div class="contact-links"><a href="mailto:your.email@example.com">your.email@example.com ↗</a><a href="#" aria-label="LinkedIn profile placeholder">LinkedIn ↗</a><a href="#" aria-label="GitHub profile placeholder">GitHub ↗</a></div></div>
-        <form class="contact-form" id="contactForm">
-          <label>Name<input type="text" name="name" placeholder="Your name" required></label>
-          <label>Email<input type="email" name="email" placeholder="you@example.com" required></label>
-          <label>Project / Message<textarea name="message" rows="5" placeholder="Tell me a little about your project..." required></textarea></label>
-          <button class="btn btn-primary" type="submit">Send Message <span>↗</span></button>
-          <p class="form-note" id="formNote">Replace the placeholder email in the HTML before publishing.</p>
-        </form>
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-glow" aria-hidden="true"></div>
+          <div class="contact-copy">
+            <h2>Send me your website URL.</h2>
+            <p>I'll reply with the 3 biggest issues holding it back on Google and in AI search, and how I'd fix them. No pitch attached.</p>
+            <ul class="contact-links">
+              <li><a href="mailto:your.email@example.com" class="js-email">your.email@example.com</a></li>
+              <li><a href="https://www.linkedin.com/in/subha-barik-98ab2a246/" target="_blank" rel="noopener">LinkedIn</a></li>
+              <li><a href="https://github.com/subhabarik" target="_blank" rel="noopener">GitHub</a></li>
+            </ul>
+          </div>
+
+          <!--
+            To receive form messages directly, create a free form at formspree.io
+            and paste its URL into data-endpoint below, e.g. data-endpoint="https://formspree.io/f/abcdwxyz".
+            While it's empty, the form opens the visitor's email app instead.
+          -->
+          <form class="contact-form" id="contactForm" data-endpoint="" data-email="your.email@example.com" novalidate>
+            <div class="field">
+              <label for="f-name">Name</label>
+              <input id="f-name" type="text" name="name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" type="email" name="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="f-site">Website URL</label>
+              <input id="f-site" type="url" name="website" placeholder="https://" required>
+            </div>
+            <div class="field">
+              <label for="f-msg">What do you need help with? <span class="optional">(optional)</span></label>
+              <textarea id="f-msg" name="message" rows="4"></textarea>
+            </div>
+            <button class="btn btn-gradient btn-block magnetic" type="submit">Get my 3 biggest issues</button>
+            <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+          </form>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container footer-top">
-      <div><a class="brand" href="#top"><span>S</span>ubha.</a><p>SEO Specialist • E-commerce Expert • Web Developer</p></div>
-      <div class="footer-links"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
+    <div class="container footer-inner">
+      <div>
+        <a class="brand" href="#home"><span class="brand-mark">S</span><span class="brand-name">Subha Barik</span></a>
+        <p>SEO &amp; AI Search Growth Specialist, Kolkata</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#services">Services</a><a href="#results">Results</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+      </nav>
     </div>
-    <div class="container footer-bottom"><span>© <span id="year"></span> Subha. All rights reserved.</span><span>Built with HTML • CSS • JavaScript</span></div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> Subha Barik</span>
+      <span>Built with HTML, CSS and JavaScript</span>
+    </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
