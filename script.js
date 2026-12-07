@@ -1,8 +1,8 @@
 /* =========================================================
    Subha Barik — Portfolio interactions
-   Lenis (smooth scroll) + GSAP ScrollTrigger, both from CDNs.
-   If they fail to load, or the visitor prefers reduced motion,
-   the page still works and every section stays visible.
+   GSAP + ScrollTrigger (from cdnjs). Native browser scrolling.
+   If GSAP fails to load, or the visitor prefers reduced motion,
+   everything still works and every section stays visible.
    ========================================================= */
 (function () {
   "use strict";
@@ -10,8 +10,10 @@
   const root = document.documentElement;
   const body = document.body;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(pointer: fine)").matches;
   const hasGSAP = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
   const animate = hasGSAP && !reduceMotion;
+  const isMobile = () => window.innerWidth <= 640;
 
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
@@ -20,46 +22,16 @@
   const year = $("#year");
   if (year) year.textContent = new Date().getFullYear();
 
-  /* ---------- Smooth scroll (Lenis) ---------- */
-  let lenis = null;
-  if (!reduceMotion && typeof window.Lenis !== "undefined") {
-    lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
-    if (hasGSAP) {
-      lenis.on("scroll", ScrollTrigger.update);
-      gsap.ticker.add(time => lenis.raf(time * 1000));
-      gsap.ticker.lagSmoothing(0);
-    } else {
-      const raf = time => { lenis.raf(time); requestAnimationFrame(raf); };
-      requestAnimationFrame(raf);
-    }
-  }
-
-  // Anchor links scroll smoothly (with header offset)
-  $$('a[href^="#"]').forEach(a => {
-    a.addEventListener("click", e => {
-      const id = a.getAttribute("href");
-      if (id.length < 2) return;
-      const target = $(id);
-      if (!target) return;
-      e.preventDefault();
-      if (lenis) lenis.scrollTo(target, { offset: -70 });
-      else target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
-      history.replaceState(null, "", id);
-    });
-  });
-
-  /* ---------- Header: solid on scroll, hide on scroll down ---------- */
+  /* ---------- Header state + scroll progress ---------- */
   const header = $(".site-header");
   const progress = $(".scroll-progress");
-  let lastY = 0, ticking = false;
+  let ticking = false;
   function onScroll() {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
       const y = window.scrollY;
       header.classList.toggle("scrolled", y > 20);
-      if (!body.classList.contains("menu-open")) header.classList.toggle("hide", y > lastY && y > 400);
-      lastY = y;
       const max = document.documentElement.scrollHeight - window.innerHeight;
       progress.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
       ticking = false;
@@ -88,14 +60,13 @@
     body.classList.toggle("menu-open", open);
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    if (lenis) open ? lenis.stop() : lenis.start();
   }
   toggle.addEventListener("click", () => setMenu(!body.classList.contains("menu-open")));
   $$("a", nav).forEach(a => a.addEventListener("click", () => setMenu(false)));
   document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
   window.addEventListener("resize", () => { if (window.innerWidth > 900) setMenu(false); });
 
-  /* ---------- FAQ: only one open at a time ---------- */
+  /* ---------- FAQ: one open at a time ---------- */
   const faqs = $$(".faq-list details");
   faqs.forEach(d => d.addEventListener("toggle", () => {
     if (d.open) faqs.forEach(o => { if (o !== d) o.open = false; });
@@ -114,135 +85,18 @@
       card.classList.toggle("is-hidden", !match);
       if (match) shown.push(card);
     });
-    if (hasGSAP && !reduceMotion) {
-      gsap.fromTo(shown, { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6, stagger: 0.04, ease: "power3.out" });
+    if (animate) {
+      gsap.fromTo(shown, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.04, ease: "power3.out", clearProps: "transform,opacity" });
       ScrollTrigger.refresh();
     }
   }));
-
-  /* ---------- Phone showcase carousel (works with or without GSAP) ---------- */
-  const SLIDES = [
-    { img: "localkala", name: "Local Kala", meta: "Home linen & décor · India", badge: "Home<br>décor" },
-    { img: "designgaatha", name: "DesignGaatha", meta: "Handcrafted home décor · Delhi", badge: "D2C<br>store" },
-    { img: "rangdedecor", name: "Rang De Decor", meta: "Wall art & clocks · India", badge: "Home<br>décor" },
-    { img: "pardewale", name: "Pardewale", meta: "Curtains · India", badge: "E-com" },
-    { img: "rossiorologi", name: "Rossi Orologi", meta: "Luxury watches · Italy", badge: "Italy" },
-    { img: "amorethica", name: "Amore Ethica", meta: "Diamond jewellery · Dubai", badge: "UAE" },
-    { img: "mithi", name: "Mithi", meta: "Data protection software · Pune", badge: "SaaS" },
-    { img: "vaultastic", name: "Vaultastic", meta: "Email archiving platform · India", badge: "SaaS" },
-    { img: "globalinfotech", name: "Global Infotech", meta: "Industrial PCs · Delhi", badge: "B2B" },
-    { img: "shivamtraders", name: "Shivam Traders", meta: "Plywood & laminates · Gurugram", badge: "B2B" },
-    { img: "scico", name: "SCICO", meta: "FMCG consultancy · Pan India", badge: "B2B" },
-    { img: "cleome", name: "Cleome", meta: "Skincare brand · India", badge: "D2C<br>store" }
-  ];
-  const stage = $("#stage");
-  const showcase = (() => {
-    if (!stage) return null;
-    const N = SLIDES.length;
-    const src = s => `images/${s.img}-mobile.webp`;
-    const loaded = new Set();
-    const preload = i => { const s = SLIDES[(i + N) % N]; if (loaded.has(s.img)) return; loaded.add(s.img); const im = new Image(); im.src = src(s); };
-
-    const phoneSlot = $(".ps-view", stage);
-    const leftSlot = $(".arch-left .arch-img", stage);
-    const rightSlot = $(".arch-right .arch-img", stage);
-    const nameEl = $(".ps-name", stage), metaEl = $(".ps-meta", stage), infoEl = $(".ps-info", stage);
-    const countEl = $(".ps-count", stage), bar = $(".ps-progress span", stage);
-    const dotsWrap = $(".sc-dots", stage);
-    const capL = $(".arch-left .arch-cap", stage), capR = $(".arch-right .arch-cap", stage);
-    const badgeL = $(".arch-left .arch-badge", stage), badgeR = $(".arch-right .arch-badge", stage);
-
-    const dots = SLIDES.map((s, i) => {
-      const b = document.createElement("button");
-      b.setAttribute("role", "tab"); b.setAttribute("aria-label", s.name);
-      b.addEventListener("click", () => go(i, i > index ? 1 : -1));
-      dotsWrap.appendChild(b); return b;
-    });
-
-    function setLayer(slot, s, dir, isPhone) {
-      const layer = document.createElement("div");
-      layer.className = "layer enter";
-      layer.style.setProperty("--from", dir >= 0 ? "45%" : "-45%");
-      const img = document.createElement("img");
-      img.src = src(s); img.alt = isPhone ? `${s.name} website on mobile` : ""; img.decoding = "async";
-      layer.appendChild(img);
-      const old = $$(".layer:not(.leave)", slot);
-      old.forEach(o => { o.style.setProperty("--to", dir >= 0 ? "-35%" : "35%"); o.classList.add("leave"); o.classList.remove("live"); setTimeout(() => o.remove(), 1300); });
-      slot.appendChild(layer);
-      const reveal = () => requestAnimationFrame(() => requestAnimationFrame(() => { layer.classList.remove("enter"); if (isPhone) layer.classList.add("live"); }));
-      if (img.complete) reveal(); else { img.onload = reveal; img.onerror = reveal; }
-    }
-    function swapText(el) { el.classList.remove("swap"); void el.offsetWidth; el.classList.add("swap"); }
-
-    let index = 0, timer = null, paused = false;
-    const DURATION = 4200;
-
-    function render(dir) {
-      const cur = SLIDES[index], prev = SLIDES[(index - 1 + N) % N], next = SLIDES[(index + 1) % N];
-      setLayer(phoneSlot, cur, dir, true);
-      setLayer(leftSlot, prev, dir, false);
-      setLayer(rightSlot, next, dir, false);
-      nameEl.textContent = cur.name; metaEl.textContent = cur.meta; swapText(infoEl);
-      $("b", capL).textContent = prev.name; $("span", capL).textContent = prev.meta; swapText(capL);
-      $("b", capR).textContent = next.name; $("span", capR).textContent = next.meta; swapText(capR);
-      badgeL.innerHTML = prev.badge; badgeR.innerHTML = next.badge;
-      countEl.textContent = `${String(index + 1).padStart(2, "0")} / ${N}`;
-      dots.forEach((d, i) => d.setAttribute("aria-selected", String(i === index)));
-      preload(index + 2); preload(index - 2);
-      runBar();
-    }
-    function go(i, dir = 1) { index = (i + N) % N; render(dir); restart(); if (window.gsap && !reduceMotion) kick(dir); }
-    function restart() { clearTimeout(timer); if (!paused && !reduceMotion) timer = setTimeout(() => go(index + 1, 1), DURATION); }
-    function runBar() {
-      bar.style.transition = "none"; bar.style.transform = "scaleX(0)";
-      if (!paused && !reduceMotion) requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.transition = `transform ${DURATION}ms linear`; bar.style.transform = "scaleX(1)"; }));
-    }
-    function setPaused(p) {
-      if (p === paused) return;
-      paused = p;
-      if (p) { clearTimeout(timer); const w = getComputedStyle(bar).transform; bar.style.transition = "none"; bar.style.transform = w; }
-      else { runBar(); restart(); }
-    }
-
-    // small "kick" of the phone and cards on each change
-    function kick(dir) {
-      gsap.fromTo(".phone", { rotationY: dir * -10 }, { rotationY: 0, duration: 1.2, ease: "expo.out", overwrite: "auto" });
-      gsap.fromTo(".arch-left .arch-frame", { x: dir * -24 }, { x: 0, duration: 1.2, ease: "expo.out" });
-      gsap.fromTo(".arch-right .arch-frame", { x: dir * 24 }, { x: 0, duration: 1.2, ease: "expo.out" });
-    }
-
-    $(".sc-prev", stage).addEventListener("click", () => go(index - 1, -1));
-    $(".sc-next", stage).addEventListener("click", () => go(index + 1, 1));
-    stage.addEventListener("mouseenter", () => setPaused(true));
-    stage.addEventListener("mouseleave", () => setPaused(false));
-    document.addEventListener("visibilitychange", () => setPaused(document.hidden));
-    stage.addEventListener("keydown", e => { if (e.key === "ArrowRight") go(index + 1, 1); if (e.key === "ArrowLeft") go(index - 1, -1); });
-
-    // swipe on touch screens
-    let sx = null;
-    stage.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") sx = e.clientX; });
-    stage.addEventListener("pointerup", e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); });
-
-    // pause when the hero is off screen
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(([en]) => { if (!document.hidden) setPaused(!en.isIntersecting); }, { threshold: 0.15 }).observe(stage);
-    }
-
-    preload(0); preload(1); preload(-1);
-    render(1); restart();
-    return { go };
-  })();
 
   /* ---------- Contact form ---------- */
   const form = $("#contactForm");
   const note = $("#formNote");
   const emailAddr = form.dataset.email;
   $$(".js-email").forEach(a => { a.href = `mailto:${emailAddr}`; a.textContent = emailAddr; });
-
-  function setNote(text, type) {
-    note.textContent = text;
-    note.className = "form-note" + (type ? ` ${type}` : "");
-  }
+  function setNote(text, type) { note.textContent = text; note.className = "form-note" + (type ? ` ${type}` : ""); }
   form.addEventListener("submit", async e => {
     e.preventDefault();
     let firstInvalid = null;
@@ -251,45 +105,172 @@
       input.closest(".field").classList.toggle("invalid", !ok);
       if (!ok && !firstInvalid) firstInvalid = input;
     });
-    if (firstInvalid) {
-      setNote("Add your name, a valid email and your website URL (starting with https://).", "err");
-      firstInvalid.focus();
-      return;
-    }
+    if (firstInvalid) { setNote("Add your name, a valid email and your website URL (starting with https://).", "err"); firstInvalid.focus(); return; }
 
     const data = new FormData(form);
     const endpoint = form.dataset.endpoint.trim();
     const btn = $("button[type=submit]", form);
-
     if (endpoint) {
-      btn.disabled = true;
-      setNote("Sending…");
+      btn.disabled = true; setNote("Sending…");
       try {
         const res = await fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
         if (!res.ok) throw new Error();
-        form.reset();
-        setNote("Sent. I'll reply with your 3 biggest issues within 2 working days.", "ok");
-      } catch {
-        setNote(`That didn't send. Email me at ${emailAddr} or WhatsApp +91 62894 62281.`, "err");
-      } finally {
-        btn.disabled = false;
-      }
+        form.reset(); setNote("Sent. I'll reply with your 3 biggest issues within 2 working days.", "ok");
+      } catch { setNote(`That didn't send. Email me at ${emailAddr} or WhatsApp +91 62894 62281.`, "err"); }
+      finally { btn.disabled = false; }
       return;
     }
-
-    // No form service connected yet: open the visitor's email app with everything filled in
     const subject = encodeURIComponent(`SEO review request: ${data.get("website")}`);
-    const bodyText = encodeURIComponent(
-      `Name: ${data.get("name")}\nEmail: ${data.get("email")}\nWebsite: ${data.get("website")}\n\n${data.get("message") || ""}`
-    );
+    const bodyText = encodeURIComponent(`Name: ${data.get("name")}\nEmail: ${data.get("email")}\nWebsite: ${data.get("website")}\n\n${data.get("message") || ""}`);
     window.location.href = `mailto:${emailAddr}?subject=${subject}&body=${bodyText}`;
     setNote("Your email app should open with the details filled in.", "ok");
   });
   $$("input", form).forEach(input => input.addEventListener("input", () => input.closest(".field").classList.remove("invalid")));
 
+  /* =========================================================
+     Showcase carousel (works with or without GSAP)
+     ========================================================= */
+  const SLIDES = [
+    { img: "localkala", name: "Local Kala", domain: "localkala.in", meta: "Home linen & décor · India", tag: "E-commerce" },
+    { img: "designgaatha", name: "DesignGaatha", domain: "designgaatha.com", meta: "Handcrafted home décor · Delhi", tag: "D2C store" },
+    { img: "rangdedecor", name: "Rang De Decor", domain: "rangdedecor.com", meta: "Wall art & clocks · India", tag: "E-commerce" },
+    { img: "pardewale", name: "Pardewale", domain: "pardewale.in", meta: "Curtains · India", tag: "E-commerce" },
+    { img: "rossiorologi", name: "Rossi Orologi", domain: "rossiorologi.com", meta: "Luxury watches · Italy", tag: "Italy" },
+    { img: "amorethica", name: "Amore Ethica", domain: "amorethica.com", meta: "Diamond jewellery · Dubai", tag: "UAE" },
+    { img: "mithi", name: "Mithi", domain: "mithi.com", meta: "Data protection software · Pune", tag: "SaaS" },
+    { img: "vaultastic", name: "Vaultastic", domain: "vaultastic.com", meta: "Email archiving platform", tag: "SaaS" },
+    { img: "globalinfotech", name: "Global Infotech", domain: "infotechsol.in", meta: "Industrial PCs · Delhi", tag: "B2B" },
+    { img: "shivamtraders", name: "Shivam Traders", domain: "shivamtrader.com", meta: "Plywood & laminates · Gurugram", tag: "B2B" },
+    { img: "scico", name: "SCICO", domain: "scico.in", meta: "FMCG consultancy · Pan India", tag: "Consulting" },
+    { img: "cleome", name: "Cleome", domain: "cleome.co.in", meta: "Skincare brand · India", tag: "D2C store" }
+  ];
+  const stage = $("#stage");
+  const N = SLIDES.length;
+  // Images live in /images. If they were uploaded to the main folder instead, use those.
+  const srcFor = s => `images/${s.img}-mobile.webp`;
+  const altSrcFor = s => `${s.img}-mobile.webp`;
+  const cache = {};
+  function preload(i) {
+    const s = SLIDES[(i + N) % N];
+    if (cache[s.img]) return;
+    const im = new Image();
+    cache[s.img] = im;
+    im.onerror = () => { if (!im.dataset.retry) { im.dataset.retry = "1"; im.src = altSrcFor(s); } };
+    im.src = srcFor(s);
+  }
+
+  let goTo = null;
+  if (stage) {
+    const phoneSlot = $(".ps-view", stage);
+    const leftSlot = $(".win-left .win-img", stage);
+    const rightSlot = $(".win-right .win-img", stage);
+    const nameEl = $(".ps-name", stage), metaEl = $(".ps-meta", stage), infoEl = $(".ps-info", stage);
+    const domainEl = $(".ps-domain", stage), countEl = $(".ps-count", stage), bar = $(".ps-progress span", stage);
+    const capL = $(".win-left .win-cap", stage), capR = $(".win-right .win-cap", stage);
+    const urlL = $(".win-left .win-url", stage), urlR = $(".win-right .win-url", stage);
+    const tagL = $(".win-left .win-tag", stage), tagR = $(".win-right .win-tag", stage);
+    const dotsWrap = $(".sc-dots", stage);
+    const DURATION = 4200;
+    let index = 0, timer = null, paused = false;
+
+    const dots = SLIDES.map((s, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-label", s.name);
+      b.addEventListener("click", () => go(i, i >= index ? 1 : -1));
+      dotsWrap.appendChild(b);
+      return b;
+    });
+
+    function setLayer(slot, s, dir, isPhone) {
+      const layer = document.createElement("div");
+      layer.className = "layer enter";
+      layer.style.setProperty("--from", dir >= 0 ? "45%" : "-45%");
+      const img = document.createElement("img");
+      img.alt = isPhone ? `${s.name} website on mobile` : "";
+      img.decoding = "async";
+      let reveal = () => {
+        reveal = () => {};
+        requestAnimationFrame(() => requestAnimationFrame(() => { layer.classList.remove("enter"); if (isPhone) layer.classList.add("live"); }));
+      };
+      img.onload = () => reveal();
+      img.onerror = () => { if (!img.dataset.retry) { img.dataset.retry = "1"; img.src = altSrcFor(s); } else reveal(); };
+      img.src = (cache[s.img] && cache[s.img].dataset.retry) ? altSrcFor(s) : srcFor(s);
+      layer.appendChild(img);
+      $$(".layer:not(.leave)", slot).forEach(o => {
+        o.style.setProperty("--to", dir >= 0 ? "-35%" : "35%");
+        o.classList.add("leave"); o.classList.remove("live");
+        setTimeout(() => o.remove(), 1300);
+      });
+      slot.appendChild(layer);
+      if (img.complete && img.naturalWidth) reveal();
+    }
+    const replay = el => { el.classList.remove("swap"); void el.offsetWidth; el.classList.add("swap"); };
+
+    function runBar() {
+      bar.style.transition = "none"; bar.style.transform = "scaleX(0)";
+      if (paused || reduceMotion) return;
+      requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.transition = `transform ${DURATION}ms linear`; bar.style.transform = "scaleX(1)"; }));
+    }
+    function render(dir) {
+      const cur = SLIDES[index], prev = SLIDES[(index - 1 + N) % N], next = SLIDES[(index + 1) % N];
+      setLayer(phoneSlot, cur, dir, true);
+      setLayer(leftSlot, prev, dir, false);
+      setLayer(rightSlot, next, dir, false);
+      nameEl.textContent = cur.name; metaEl.textContent = cur.meta; domainEl.textContent = cur.domain; replay(infoEl);
+      $("b", capL).textContent = prev.name; $("span", capL).textContent = prev.meta; replay(capL);
+      $("b", capR).textContent = next.name; $("span", capR).textContent = next.meta; replay(capR);
+      urlL.textContent = prev.domain; urlR.textContent = next.domain;
+      tagL.textContent = prev.tag; tagR.textContent = next.tag;
+      countEl.textContent = `${String(index + 1).padStart(2, "0")}/${N}`;
+      dots.forEach((d, i) => d.setAttribute("aria-selected", String(i === index)));
+      preload(index + 2); preload(index - 2);
+      runBar();
+    }
+    function restart() { clearTimeout(timer); if (!paused && !reduceMotion) timer = setTimeout(() => go(index + 1, 1), DURATION); }
+    function go(i, dir = 1) {
+      index = (i + N) % N;
+      render(dir); restart();
+      if (animate) {
+        gsap.fromTo(".phone-body", { rotationY: dir * -12, transformPerspective: 900 }, { rotationY: 0, duration: 1.2, ease: "expo.out", overwrite: "auto" });
+        gsap.fromTo(".win-left .win-inner", { x: dir * -26 }, { x: 0, duration: 1.2, ease: "expo.out", overwrite: "auto" });
+        gsap.fromTo(".win-right .win-inner", { x: dir * 26 }, { x: 0, duration: 1.2, ease: "expo.out", overwrite: "auto" });
+      }
+    }
+    function setPaused(p) {
+      if (p === paused) return;
+      paused = p;
+      if (p) { clearTimeout(timer); const t = getComputedStyle(bar).transform; bar.style.transition = "none"; bar.style.transform = t; }
+      else { runBar(); restart(); }
+    }
+
+    $(".sc-prev", stage).addEventListener("click", () => go(index - 1, -1));
+    $(".sc-next", stage).addEventListener("click", () => go(index + 1, 1));
+    stage.addEventListener("keydown", e => { if (e.key === "ArrowRight") go(index + 1, 1); if (e.key === "ArrowLeft") go(index - 1, -1); });
+    if (finePointer) {
+      $(".phone", stage).addEventListener("mouseenter", () => setPaused(true));
+      $(".phone", stage).addEventListener("mouseleave", () => setPaused(false));
+    }
+    let sx = null, sy = null;
+    stage.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    stage.addEventListener("touchend", e => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) go(index + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    }, { passive: true });
+    document.addEventListener("visibilitychange", () => setPaused(document.hidden));
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([en]) => { if (!document.hidden) setPaused(!en.isIntersecting); }, { threshold: 0.1 }).observe(stage);
+    }
+
+    preload(0); preload(1); preload(-1);
+    render(1); restart();
+    goTo = go;
+  }
+
   /* ---------- Static fallback (no GSAP or reduced motion) ---------- */
   if (!animate) {
     root.classList.add("anim-ready");
+    $$(".reveal-text").forEach(el => { el.style.opacity = 1; });
     return;
   }
 
@@ -299,112 +280,93 @@
   gsap.registerPlugin(ScrollTrigger);
   gsap.defaults({ ease: "expo.out", duration: 1.1 });
 
-  /* ---------- Hero intro ---------- */
+  /* ---------- Hero intro ----------
+     Each element gets its own animation channel so the intro, the scroll
+     effect and the mouse effect never fight over the same property:
+     intro → scale / rotation / opacity, scroll → y, mouse → wrapper offsets. */
   const words = $$(".hero-title .word");
   const heroBits = $$(".hero-anim");
   const letters = $$(".big-word span");
   gsap.set(words, { yPercent: 115, rotate: 4 });
   gsap.set(heroBits, { y: 30, autoAlpha: 0 });
-  gsap.set(letters, { yPercent: 70, autoAlpha: 0, rotate: () => gsap.utils.random(-12, 12) });
-  gsap.set(".phone", { yPercent: 45, rotationX: 28, scale: 0.86, autoAlpha: 0 });
-  gsap.set(".arch-left", { x: 170, rotation: 0, scale: 0.7, autoAlpha: 0 });
-  gsap.set(".arch-right", { x: -170, rotation: 0, scale: 0.7, autoAlpha: 0 });
-  gsap.set(".chip", { scale: 0.5, autoAlpha: 0 });
-  gsap.set(".stage-ctrl", { y: 20, autoAlpha: 0 });
+  gsap.set(letters, { yPercent: 60, autoAlpha: 0 });
+  gsap.set(".phone-body", { scale: 0.82, rotationX: 24, transformPerspective: 900, autoAlpha: 0, transformOrigin: "50% 100%" });
+  gsap.set(".win-left .win-inner", { x: 170, rotation: 0, scale: 0.7, autoAlpha: 0 });
+  gsap.set(".win-right .win-inner", { x: -170, rotation: 0, scale: 0.7, autoAlpha: 0 });
+  gsap.set(".widget", { scale: 0.6, autoAlpha: 0 });
+  gsap.set(".stage-ctrl", { autoAlpha: 0 });
   root.classList.add("anim-ready");
 
-  const archTilt = window.innerWidth <= 640 ? 9 : 8;
-  gsap.timeline({ delay: 0.15 })
+  const tilt = isMobile() ? 7 : 8;
+  gsap.timeline({ delay: 0.1 })
     .to(words, { yPercent: 0, rotate: 0, duration: 1.3, stagger: 0.07 })
-    .to(heroBits, { y: 0, autoAlpha: 1, duration: 1.1, stagger: 0.12 }, "-=0.95")
-    .to(letters, { yPercent: 0, rotate: 0, autoAlpha: 1, duration: 1.4, stagger: 0.08, ease: "expo.out" }, "-=0.8")
-    .to(".phone", { yPercent: 0, rotationX: 0, scale: 1, autoAlpha: 1, duration: 1.6, ease: "expo.out" }, "-=1.2")
-    .to(".arch-left", { x: 0, rotation: -archTilt, scale: 1, autoAlpha: 1, duration: 1.5, ease: "expo.out" }, "-=1.0")
-    .to(".arch-right", { x: 0, rotation: archTilt, scale: 1, autoAlpha: 1, duration: 1.5, ease: "expo.out" }, "<")
-    .to(".chip", { scale: 1, autoAlpha: 1, duration: 0.9, stagger: 0.12, ease: "back.out(2)" }, "-=0.9")
-    .to(".stage-ctrl", { y: 0, autoAlpha: 1, duration: 0.8 }, "-=0.7");
+    .to(heroBits, { y: 0, autoAlpha: 1, duration: 1.1, stagger: 0.1 }, "-=0.95")
+    .to(letters, { yPercent: 0, autoAlpha: 1, duration: 1.4, stagger: 0.07 }, "-=0.8")
+    .to(".phone-body", { scale: 1, rotationX: 0, autoAlpha: 1, duration: 1.6 }, "-=1.25")
+    .to(".win-left .win-inner", { x: 0, rotation: -tilt, scale: 1, autoAlpha: 1, duration: 1.5 }, "-=1.05")
+    .to(".win-right .win-inner", { x: 0, rotation: tilt, scale: 1, autoAlpha: 1, duration: 1.5 }, "<")
+    .to(".widget", { scale: 1, autoAlpha: 1, duration: 0.9, stagger: 0.1, ease: "back.out(1.8)" }, "-=0.9")
+    .to(".stage-ctrl", { autoAlpha: 1, duration: 0.8 }, "-=0.6");
 
-  // Cards and chips float gently
-  gsap.to(".arch-left .arch-frame", { y: -12, duration: 3.2, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 2.4 });
-  gsap.to(".arch-right .arch-frame", { y: -12, duration: 3.6, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 2.9 });
-  $$(".chip").forEach((el, i) => gsap.to(el, { y: i % 2 ? 10 : -10, duration: 2.6 + i * 0.4, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 2.6 + i * 0.3 }));
+  // Gentle floating is done in CSS (the "translate" property), so it never clashes with GSAP transforms
 
-  // Mouse parallax on desktop
-  if (window.matchMedia("(pointer: fine)").matches) {
-    const layers = [
-      { el: ".big-word", d: 14 }, { el: ".arch-left", d: 34 }, { el: ".arch-right", d: 34 }, { el: ".chip-1", d: 48 }, { el: ".chip-2", d: 44 }, { el: ".chip-3", d: 40 }
-    ].map(l => ({ x: gsap.quickTo(l.el, "xPercent", { duration: 1, ease: "power3" }), y: gsap.quickTo(l.el, "yPercent", { duration: 1, ease: "power3" }), d: l.d }));
-    const ry = gsap.quickTo(".phone-screen", "rotationY", { duration: 1, ease: "power3" });
-    const px = gsap.quickTo(".phone", "xPercent", { duration: 1, ease: "power3" });
+  // Mouse parallax (desktop): moves the outer wrappers only
+  if (finePointer) {
+    const layers = [[".big-word", 10], [".phone", 6], [".win-left", 22], [".win-right", 22], [".w-gsc", 30], [".w-ai", 28], [".w-rank", 26], [".w-brands", 32]]
+      .filter(([s]) => $(s))
+      .map(([s, d]) => ({ x: gsap.quickTo(s, "x", { duration: 1.1, ease: "power3" }), y: gsap.quickTo(s, "y", { duration: 1.1, ease: "power3" }), d }));
     $(".hero").addEventListener("pointermove", e => {
       const nx = e.clientX / window.innerWidth - 0.5, ny = e.clientY / window.innerHeight - 0.5;
-      layers.forEach(l => { l.x(nx * l.d * 0.25); l.y(ny * l.d * 0.15); });
-      ry(nx * 6); px(nx * 5);
+      layers.forEach(l => { l.x(nx * l.d); l.y(ny * l.d * 0.6); });
     });
   }
 
-  // Scroll: cards spread out, phone lifts, letters spread
-  const heroScroll = { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.8 };
-  gsap.to(".hero-copy", { y: -60, autoAlpha: 0.2, ease: "none", scrollTrigger: heroScroll });
-  gsap.to(".big-word", { letterSpacing: "0.04em", y: -80, ease: "none", scrollTrigger: heroScroll });
-  if (window.innerWidth > 640) gsap.to(".phone", { y: -70, ease: "none", scrollTrigger: heroScroll });
-  gsap.to(".arch-left .arch-frame", { xPercent: -28, rotation: -6, ease: "none", scrollTrigger: heroScroll });
-  gsap.to(".arch-right .arch-frame", { xPercent: 28, rotation: 6, ease: "none", scrollTrigger: heroScroll });
+  // Scroll: copy fades, windows spread outward, letters spread
+  const heroScroll = { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.6 };
+  gsap.to(".hero-copy", { y: -60, opacity: 0.25, ease: "none", scrollTrigger: heroScroll });
+  gsap.to(".big-word span", { letterSpacing: "0.05em", ease: "none", scrollTrigger: heroScroll });
+  gsap.to(".win-left .win-img", { scale: 1.08, ease: "none", scrollTrigger: heroScroll });
+  gsap.to(".win-right .win-img", { scale: 1.08, ease: "none", scrollTrigger: heroScroll });
+  gsap.to(".win-left .win-tag", { x: -30, ease: "none", scrollTrigger: heroScroll });
+  gsap.to(".win-right .win-tag", { x: 30, ease: "none", scrollTrigger: heroScroll });
 
   /* ---------- Section headings: word-by-word rise ---------- */
   $$(".split-heading").forEach(h => {
     h.innerHTML = h.textContent.trim().split(/\s+/)
       .map(w => `<span style="display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em"><span class="sw">${w}</span></span>`)
       .join(" ");
-    gsap.from($$(".sw", h), { yPercent: 110, rotate: 3, duration: 1.1, stagger: 0.05, scrollTrigger: { trigger: h, start: "top 85%" } });
-  });
-  gsap.utils.toArray(".kicker").forEach(el => {
-    gsap.from(el, { y: 16, autoAlpha: 0, duration: 0.9, scrollTrigger: { trigger: el, start: "top 90%" } });
+    gsap.from($$(".sw", h), { yPercent: 110, rotate: 3, duration: 1.1, stagger: 0.05, scrollTrigger: { trigger: h, start: "top 88%", once: true } });
   });
 
   /* ---------- Generic fade-up ---------- */
-  gsap.utils.toArray(".fade-up").forEach(el => {
-    gsap.from(el, { y: 40, autoAlpha: 0, duration: 1, scrollTrigger: { trigger: el, start: "top 95%", once: true } });
+  $$(".fade-up").forEach(el => {
+    gsap.from(el, { y: 36, opacity: 0, duration: 1, scrollTrigger: { trigger: el, start: "top 94%", once: true } });
   });
 
   /* ---------- Statement: words light up as you scroll ---------- */
   const reveal = $(".reveal-text");
   if (reveal) {
     reveal.innerHTML = reveal.textContent.trim().split(/\s+/).map(w => `<span class="rw">${w}</span>`).join(" ");
-    gsap.to($$(".rw", reveal), {
-      opacity: 1, stagger: 0.1, ease: "none",
-      scrollTrigger: { trigger: reveal, start: "top 80%", end: "bottom 45%", scrub: true }
-    });
+    gsap.to($$(".rw", reveal), { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: reveal, start: "top 80%", end: "bottom 50%", scrub: true } });
   }
 
-  /* ---------- Services: stacked cards shrink as the next one covers them ---------- */
+  /* ---------- Services: stacked cards shrink slightly as the next one covers them ---------- */
   const cards = $$(".stack-card");
   cards.forEach((card, i) => {
-    gsap.from(card, { y: 60, duration: 1.1, scrollTrigger: { trigger: card, start: "top 95%", once: true } });
     if (i === cards.length - 1) return;
-    gsap.to(card, {
-      scale: 0.94 - (cards.length - 2 - i) * 0.02, filter: "brightness(0.92)", ease: "none",
-      scrollTrigger: { trigger: cards[i + 1], start: "top 90%", end: "top 30%", scrub: true }
-    });
-  });
-
-  /* ---------- Results: draw the 3-month trend lines ---------- */
-  $$(".trend polyline").forEach((line, i) => {
-    const len = line.getTotalLength();
-    gsap.fromTo(line, { strokeDasharray: len, strokeDashoffset: len }, {
-      strokeDashoffset: 0, duration: 2.2, delay: i * 0.25, ease: "power2.inOut",
-      scrollTrigger: { trigger: ".trend", start: "top 85%" }
-    });
+    gsap.to(card, { scale: 0.95, ease: "none", scrollTrigger: { trigger: cards[i + 1], start: "top 90%", end: "top 35%", scrub: true } });
   });
 
   /* ---------- Results ---------- */
-  gsap.from(".metric", { y: 50, stagger: 0.12, duration: 1.1, scrollTrigger: { trigger: ".metric-grid", start: "top 90%", once: true } });
-  gsap.timeline({ scrollTrigger: { trigger: ".metric-grid", start: "top 75%" } })
+  $$(".trend polyline").forEach((line, i) => {
+    const len = line.getTotalLength();
+    gsap.fromTo(line, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 2.2, delay: i * 0.25, ease: "power2.inOut", scrollTrigger: { trigger: ".trend", start: "top 90%", once: true } });
+  });
+  gsap.timeline({ scrollTrigger: { trigger: ".metric-grid", start: "top 85%", once: true } })
     .from(".bar.prev", { scaleY: 0, duration: 0.9, stagger: 0.1, ease: "power3.out" })
     .from(".bar.now", { scaleY: 0, duration: 1.4, stagger: 0.12, ease: "elastic.out(1, 0.6)" }, "-=0.6")
     .from(".pos-dot.now", { left: "16.4%", duration: 1.4, ease: "power3.inOut" }, "<")
     .from(".pos-seg", { scaleX: 0, duration: 1.4, ease: "power3.inOut" }, "<");
-
   $$(".count").forEach(el => {
     const to = parseFloat(el.dataset.to);
     const from = el.dataset.from ? parseFloat(el.dataset.from) : 0;
@@ -414,39 +376,28 @@
       v: to, duration: 2, ease: "power2.out",
       onStart: () => { el.textContent = from.toFixed(decimals); },
       onUpdate: () => { el.textContent = obj.v.toFixed(decimals); },
-      scrollTrigger: { trigger: el, start: "top 95%", once: true }
+      scrollTrigger: { trigger: el, start: "top 94%", once: true }
     });
   });
 
-  /* ---------- Client cards rise in, row by row ---------- */
-  gsap.from(".w-card", { y: 50, duration: 0.9, stagger: 0.04, scrollTrigger: { trigger: ".work-grid", start: "top 90%", once: true } });
+  /* ---------- Client cards ---------- */
+  ScrollTrigger.batch(".w-card", {
+    start: "top 94%", once: true,
+    onEnter: batch => gsap.from(batch, { y: 40, duration: 0.9, stagger: 0.05, ease: "expo.out" })
+  });
 
-  /* ---------- Marquee: skews with scroll speed ---------- */
+  /* ---------- Marquee skews with scroll speed ---------- */
   const track = $(".marquee-track");
-  const skewTo = gsap.quickTo(track, "skewX", { duration: 0.5, ease: "power3" });
-  ScrollTrigger.create({
-    trigger: ".marquee", start: "top bottom", end: "bottom top",
-    onUpdate: self => skewTo(gsap.utils.clamp(-10, 10, self.getVelocity() / -250))
-  });
+  if (track) {
+    const skewTo = gsap.quickTo(track, "skewX", { duration: 0.5, ease: "power3" });
+    ScrollTrigger.create({ trigger: ".marquee", start: "top bottom", end: "bottom top", onUpdate: self => skewTo(gsap.utils.clamp(-8, 8, self.getVelocity() / -300)) });
+  }
 
-  /* ---------- Skills chips pop in ---------- */
-  $$(".skill-group").forEach(g => {
-    gsap.from($$(".chips li", g), { scale: 0.7, autoAlpha: 0, duration: 0.6, stagger: 0.04, ease: "back.out(2)", scrollTrigger: { trigger: g, start: "top 80%" } });
-  });
+  /* ---------- Contact + footer ---------- */
+  gsap.from(".contact-card", { y: 60, scale: 0.96, duration: 1.2, scrollTrigger: { trigger: ".contact-card", start: "top 90%", once: true } });
+  gsap.from(".footer-big", { yPercent: 40, opacity: 0, duration: 1.2, scrollTrigger: { trigger: ".footer", start: "top 95%", once: true } });
 
-  /* ---------- Contact card + footer ---------- */
-  gsap.from(".contact-card", { y: 80, scale: 0.95, autoAlpha: 0, duration: 1.3, scrollTrigger: { trigger: ".contact-card", start: "top 88%" } });
-  gsap.from(".footer-big", { yPercent: 40, autoAlpha: 0, duration: 1.3, scrollTrigger: { trigger: ".footer", start: "top 90%" } });
-
-  // Safety net: reveal anything left hidden (e.g. fast scrolling or page-capture tools)
-  let revealTimer;
-  const revealAll = () => gsap.set(".fade-up, .w-card, .stack-card, .metric", { autoAlpha: 1, y: 0, clearProps: "transform" });
-  window.addEventListener("scroll", () => { clearTimeout(revealTimer); revealTimer = setTimeout(() => {
-    $$(".fade-up").forEach(el => { const r = el.getBoundingClientRect(); if (r.top < window.innerHeight && getComputedStyle(el).opacity === "0") gsap.to(el, { autoAlpha: 1, y: 0, duration: 0.6 }); });
-  }, 700); }, { passive: true });
-  window.addEventListener("load", () => setTimeout(() => ScrollTrigger.refresh(), 300));
-  window.addEventListener("beforeprint", revealAll);
-
-  // Recalculate positions once fonts are in
+  // Recalculate positions once fonts and images are in
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
+  window.addEventListener("load", () => ScrollTrigger.refresh());
 })();
