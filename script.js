@@ -219,6 +219,15 @@
     });
   });
 
+  /* ---------- Results: draw the 3-month trend lines ---------- */
+  $$(".trend polyline").forEach((line, i) => {
+    const len = line.getTotalLength();
+    gsap.fromTo(line, { strokeDasharray: len, strokeDashoffset: len }, {
+      strokeDashoffset: 0, duration: 2.2, delay: i * 0.25, ease: "power2.inOut",
+      scrollTrigger: { trigger: ".trend", start: "top 85%" }
+    });
+  });
+
   /* ---------- Results ---------- */
   gsap.from(".metric", { y: 60, autoAlpha: 0, stagger: 0.12, duration: 1.1, scrollTrigger: { trigger: ".metric-grid", start: "top 85%" } });
   gsap.timeline({ scrollTrigger: { trigger: ".metric-grid", start: "top 75%" } })

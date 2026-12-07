@@ -189,6 +189,27 @@ html.anim:not(.anim-ready) .hero-title .word { opacity: 0; }
 .stack-card li { padding: 14px 0; border-top: 1px solid currentColor; border-color: rgba(127,127,127,.25); font-size: .98rem; }
 
 /* ---------- Results ---------- */
+.overview { padding: clamp(22px, 3vw, 32px); border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--line); margin-bottom: 56px; }
+.ov-head { font-size: .85rem; color: var(--muted); margin-bottom: 18px; }
+.ov-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.ov-stat { display: grid; gap: 6px; padding: 18px; border-radius: var(--radius-md); color: #fff; }
+.ov-stat span { font-size: .82rem; opacity: .85; }
+.ov-stat b { font: 800 clamp(1.8rem, 3.4vw, 2.6rem)/1 var(--font-display); letter-spacing: -.03em; }
+.o-clicks { background: #4f7df3; }
+.o-impr { background: #6a3fc2; }
+.o-ctr { background: #1f8a78; }
+.o-pos { background: #e2701f; }
+.trend { width: 100%; height: 170px; margin-top: 24px; overflow: visible; }
+.trend polyline { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.trend-clicks { stroke: #4f7df3; }
+.trend-impr { stroke: #6a3fc2; }
+.ov-legend { display: flex; gap: 20px; margin-top: 10px; font-size: .85rem; color: var(--muted); }
+.ov-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.ov-legend i { width: 14px; height: 4px; border-radius: 4px; }
+.lg-c { background: #4f7df3; }
+.lg-i { background: #6a3fc2; }
+.sub-kicker { margin-bottom: 18px; }
+
 .metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .metric { display: flex; flex-direction: column; padding: 26px; border-radius: var(--radius-lg); min-height: 280px; overflow: hidden; }
 .m1 { background: #fff; border: 1px solid var(--line); }
@@ -345,6 +366,7 @@ html.anim:not(.anim-ready) .hero-title .word { opacity: 0; }
   .stack-card { grid-template-columns: 1fr; gap: 18px; min-height: 0; }
   .stack-num { font-size: 2.4rem; }
   .metric-grid { grid-template-columns: 1fr; }
+  .ov-stats { grid-template-columns: 1fr 1fr; }
   .metric { min-height: 220px; }
   .t-item { grid-template-columns: 1fr; gap: 8px; }
   .clients-layout, .faq-layout, .contact-card { grid-template-columns: 1fr; }
