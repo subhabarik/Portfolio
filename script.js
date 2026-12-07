@@ -102,6 +102,24 @@
     if (hasGSAP) ScrollTrigger.refresh();
   }));
 
+  /* ---------- Client filter ---------- */
+  const filterBtns = $$(".wf");
+  const workCards = $$(".w-card");
+  filterBtns.forEach(btn => btn.addEventListener("click", () => {
+    const f = btn.dataset.filter;
+    filterBtns.forEach(b => b.classList.toggle("active", b === btn));
+    const shown = [];
+    workCards.forEach(card => {
+      const match = f === "all" || card.dataset.cat.split(" ").includes(f);
+      card.classList.toggle("is-hidden", !match);
+      if (match) shown.push(card);
+    });
+    if (hasGSAP && !reduceMotion) {
+      gsap.fromTo(shown, { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6, stagger: 0.04, ease: "power3.out" });
+      ScrollTrigger.refresh();
+    }
+  }));
+
   /* ---------- Contact form ---------- */
   const form = $("#contactForm");
   const note = $("#formNote");
@@ -248,6 +266,9 @@
       scrollTrigger: { trigger: el, start: "top 85%" }
     });
   });
+
+  /* ---------- Client cards rise in, row by row ---------- */
+  gsap.from(".w-card", { y: 50, autoAlpha: 0, duration: 0.9, stagger: 0.05, scrollTrigger: { trigger: ".work-grid", start: "top 85%" } });
 
   /* ---------- Marquee: skews with scroll speed ---------- */
   const track = $(".marquee-track");
